@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from . import content, models
+from .glossary import expand
 
 
 def database(home=None):
@@ -162,6 +163,14 @@ def lexical(query, text):
     return len(query & terms(text)) / len(query)
 
 
+def bibliography(text):
+    """Detect reference lists without dropping entire pages or appendices."""
+    return (
+        len(re.findall(r"\[(?:[0-9]{1,3})\]", text)) >= 4
+        and len(re.findall(r"\b(?:19|20)\d{2}\b", text)) >= 3
+    ) or (len(re.findall(r"\b(?:19|20)\d{2}\b", text)) >= 5 and text.count(",") >= 12)
+
+
 def excerpt(text, keywords, limit=410):
     if len(text) <= limit:
         return text
@@ -199,32 +208,42 @@ class Search:
             return []
         paper = self.kind == "paper"
         keys = terms(q)
+        hints = terms(expand(q)) if paper and mode == "hybrid" else set()
         if mode == "lexical" and paper:
             scores = np.zeros(len(self.rows))
         else:
             if vector is None:
-                vector = (models.text_vectors if paper else models.visual_vectors)([q])[0]
+                vector = (models.text_vectors if paper else models.image_queries)([q])[0]
             scores = self.mat @ vector
         best = {}
         title_hits = {}
+        title_hints = {}
         for (item, page, body), s in zip(self.rows, scores, strict=True):
             i = item["id"]
             score = float(s)
             if paper and mode != "dense":
                 if i not in title_hits:
                     title_hits[i] = lexical(keys, item["title"])
+                    title_hints[i] = lexical(hints, item["title"])
+                matches = terms(body)
+                overlap = len(keys & matches) / max(1, len(keys))
                 # Small exact-term bonus keeps unfamiliar model names searchable.
                 if mode == "lexical":
-                    score = 0.6 * lexical(keys, body) + 0.4 * title_hits[i]
+                    score = 0.6 * overlap + 0.4 * title_hits[i]
                 else:
                     score += (
-                        0.035 * title_hits[i]
-                        + 0.024 * lexical(keys, body)
+                        0.050 * title_hints[i]
+                        + 0.065 * len(hints & matches) / max(1, len(hints))
+                        + 0.035 * title_hits[i]
+                        + 0.024 * overlap
                         + (0.009 if page == 1 else 0)
+                        - (0.04 if bibliography(body) else 0)
                     )
             if i not in best or score > best[i]["score"]:
                 row = dict(id=i, path=item["path"], title=item["title"], score=score)
                 if paper:
-                    row.update(page=page, snippet=excerpt(body, keys))
+                    row.update(page=page, snippet=excerpt(body, keys | hints))
                 best[i] = row
-        return sorted(best.values(), key=lambda x: (-x["score"], x["path"]))[:k]
+        return sorted(
+            best.values(), key=lambda x: (-x["score"], Path(x["path"]).name, x["path"])
+        )[:k]

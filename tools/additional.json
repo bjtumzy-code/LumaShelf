@@ -1,0 +1,14 @@
+[
+ ["只用一个网络直接回归边界框，实现实时目标检测","1506.02640"],
+ ["How can a point or a box prompt produce a segmentation mask for an unfamiliar object?","2304.02643"],
+ ["怎样依靠上下文中给出的几个示例完成新语言任务而不更新参数？","2005.14165"],
+ ["Which open-domain QA retriever learns two encoders for questions and passages instead of BM25?","2004.04906"],
+ ["交错输入图片和文字的少样本视觉语言模型如何使用门控交叉注意力？","2204.14198"],
+ ["Can we bootstrap vision-language training data by generating and filtering synthetic captions?","2201.12086"],
+ ["用重参数化技巧学习近似后验分布的变分推断方法","1312.6114"],
+ ["Learn the velocity field of a continuous normalizing flow without running a simulation during training","2210.02747"],
+ ["如何通过反复拉直概率分布之间的运输轨迹加速生成？","2209.03003"],
+ ["Can a controller learn to play inside a recurrent model of its environment using imagined rollouts?","1803.10122"],
+ ["开放的大规模视频生成模型如何同时支持文本生成视频和图像生成视频？","2503.20314"],
+ ["How does a self-supervised video model learn to plan robot actions using latent predictions?","2506.09985"]
+]

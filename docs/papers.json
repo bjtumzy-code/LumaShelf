@@ -1,0 +1,1063 @@
+{
+  "lexical": {
+    "top1": 11,
+    "top3": 14,
+    "mrr": 0.5498445794401677,
+    "n": 24,
+    "queries": [
+      {
+        "query": "如何用残差连接解决深层网络的退化问题？",
+        "target": "1512.03385",
+        "rank": 6,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "把一张图片切成固定大小的图块，再像处理单词一样做分类",
+        "target": "2010.11929",
+        "rank": 20,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "How does a detector use bipartite matching to avoid non-maximum suppression?",
+        "target": "2005.12872",
+        "rank": 1,
+        "first": "2005.12872",
+        "first_page": 3
+      },
+      {
+        "query": "Which model predicts a binary mask for each detected object alongside a bounding box?",
+        "target": "1703.06870",
+        "rank": 3,
+        "first": "2511.16719",
+        "first_page": 4
+      },
+      {
+        "query": "遮挡四分之三的图像后，能否只编码可见部分并重建像素？",
+        "target": "2111.06377",
+        "rank": 22,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "Transformer 的核心架构是什么？",
+        "target": "1706.03762",
+        "rank": 2,
+        "first": "1703.06870",
+        "first_page": 11
+      },
+      {
+        "query": "How can I pretrain a bidirectional language encoder by predicting randomly hidden words?",
+        "target": "1810.04805",
+        "rank": 1,
+        "first": "1810.04805",
+        "first_page": 4
+      },
+      {
+        "query": "用孪生网络把句子映射为可比较的语义向量",
+        "target": "1908.10084",
+        "rank": 13,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Combine a sequence generator with an external non-parametric knowledge store for question answering",
+        "target": "2005.11401",
+        "rank": 1,
+        "first": "2005.11401",
+        "first_page": 1
+      },
+      {
+        "query": "大语言模型能否仅通过强化学习获得推理能力，不先做监督微调？",
+        "target": "2501.12948",
+        "rank": 1,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "对比学习如何利用自然语言监督实现零样本图像分类？",
+        "target": "2103.00020",
+        "rank": 22,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Connect a frozen image encoder and a frozen language model via a querying transformer",
+        "target": "2301.12597",
+        "rank": 1,
+        "first": "2301.12597",
+        "first_page": 1
+      },
+      {
+        "query": "How does a pairwise sigmoid objective remove the need for global softmax normalization in image-text training?",
+        "target": "2303.15343",
+        "rank": 1,
+        "first": "2303.15343",
+        "first_page": 1
+      },
+      {
+        "query": "通过视觉指令微调构建能看图对话的助手",
+        "target": "2304.08485",
+        "rank": 34,
+        "first": "2606.19348",
+        "first_page": 57
+      },
+      {
+        "query": "两个网络通过生成器和判别器的极小极大博弈来学习分布",
+        "target": "1406.2661",
+        "rank": 4,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "How can deterministic non-Markovian sampling speed up a diffusion process?",
+        "target": "2010.02502",
+        "rank": 1,
+        "first": "2010.02502",
+        "first_page": 1
+      },
+      {
+        "query": "在自编码器的潜空间执行扩散来降低高分辨率图像合成开销",
+        "target": "2112.10752",
+        "rank": 22,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "What happens when a transformer replaces the U-Net backbone for diffusion?",
+        "target": "2212.09748",
+        "rank": 1,
+        "first": "2212.09748",
+        "first_page": 3
+      },
+      {
+        "query": "Use raw Atari game pixels to train a deep Q network",
+        "target": "1312.5602",
+        "rank": 1,
+        "first": "1312.5602",
+        "first_page": 4
+      },
+      {
+        "query": "用裁剪的概率比限制策略更新幅度",
+        "target": "1707.06347",
+        "rank": 8,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "Which off-policy actor critic algorithm maximizes entropy and expected reward?",
+        "target": "1801.01290",
+        "rank": 1,
+        "first": "1801.01290",
+        "first_page": 1
+      },
+      {
+        "query": "如何用互联网视觉语言知识指导真实机器人的动作？",
+        "target": "2307.15818",
+        "rank": 35,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "An open source vision language action model for parameter efficient fine tuning on robot tasks",
+        "target": "2406.09246",
+        "rank": 2,
+        "first": "2103.00020",
+        "first_page": 1
+      },
+      {
+        "query": "Use flow matching to produce continuous action chunks for general robot control",
+        "target": "2410.24164",
+        "rank": 1,
+        "first": "2410.24164",
+        "first_page": 3
+      }
+    ]
+  },
+  "dense": {
+    "top1": 14,
+    "top3": 17,
+    "mrr": 0.6837488731124634,
+    "n": 24,
+    "queries": [
+      {
+        "query": "如何用残差连接解决深层网络的退化问题？",
+        "target": "1512.03385",
+        "rank": 3,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "把一张图片切成固定大小的图块，再像处理单词一样做分类",
+        "target": "2010.11929",
+        "rank": 4,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "How does a detector use bipartite matching to avoid non-maximum suppression?",
+        "target": "2005.12872",
+        "rank": 1,
+        "first": "2005.12872",
+        "first_page": 3
+      },
+      {
+        "query": "Which model predicts a binary mask for each detected object alongside a bounding box?",
+        "target": "1703.06870",
+        "rank": 3,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "遮挡四分之三的图像后，能否只编码可见部分并重建像素？",
+        "target": "2111.06377",
+        "rank": 17,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "Transformer 的核心架构是什么？",
+        "target": "1706.03762",
+        "rank": 4,
+        "first": "2606.19348",
+        "first_page": 45
+      },
+      {
+        "query": "How can I pretrain a bidirectional language encoder by predicting randomly hidden words?",
+        "target": "1810.04805",
+        "rank": 1,
+        "first": "1810.04805",
+        "first_page": 4
+      },
+      {
+        "query": "用孪生网络把句子映射为可比较的语义向量",
+        "target": "1908.10084",
+        "rank": 29,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Combine a sequence generator with an external non-parametric knowledge store for question answering",
+        "target": "2005.11401",
+        "rank": 1,
+        "first": "2005.11401",
+        "first_page": 2
+      },
+      {
+        "query": "大语言模型能否仅通过强化学习获得推理能力，不先做监督微调？",
+        "target": "2501.12948",
+        "rank": 1,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "对比学习如何利用自然语言监督实现零样本图像分类？",
+        "target": "2103.00020",
+        "rank": 2,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Connect a frozen image encoder and a frozen language model via a querying transformer",
+        "target": "2301.12597",
+        "rank": 1,
+        "first": "2301.12597",
+        "first_page": 1
+      },
+      {
+        "query": "How does a pairwise sigmoid objective remove the need for global softmax normalization in image-text training?",
+        "target": "2303.15343",
+        "rank": 1,
+        "first": "2303.15343",
+        "first_page": 3
+      },
+      {
+        "query": "通过视觉指令微调构建能看图对话的助手",
+        "target": "2304.08485",
+        "rank": 4,
+        "first": "2606.19348",
+        "first_page": 57
+      },
+      {
+        "query": "两个网络通过生成器和判别器的极小极大博弈来学习分布",
+        "target": "1406.2661",
+        "rank": 5,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "How can deterministic non-Markovian sampling speed up a diffusion process?",
+        "target": "2010.02502",
+        "rank": 1,
+        "first": "2010.02502",
+        "first_page": 3
+      },
+      {
+        "query": "在自编码器的潜空间执行扩散来降低高分辨率图像合成开销",
+        "target": "2112.10752",
+        "rank": 1,
+        "first": "2112.10752",
+        "first_page": 21
+      },
+      {
+        "query": "What happens when a transformer replaces the U-Net backbone for diffusion?",
+        "target": "2212.09748",
+        "rank": 1,
+        "first": "2212.09748",
+        "first_page": 2
+      },
+      {
+        "query": "Use raw Atari game pixels to train a deep Q network",
+        "target": "1312.5602",
+        "rank": 1,
+        "first": "1312.5602",
+        "first_page": 6
+      },
+      {
+        "query": "用裁剪的概率比限制策略更新幅度",
+        "target": "1707.06347",
+        "rank": 5,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Which off-policy actor critic algorithm maximizes entropy and expected reward?",
+        "target": "1801.01290",
+        "rank": 1,
+        "first": "1801.01290",
+        "first_page": 7
+      },
+      {
+        "query": "如何用互联网视觉语言知识指导真实机器人的动作？",
+        "target": "2307.15818",
+        "rank": 1,
+        "first": "2307.15818",
+        "first_page": 3
+      },
+      {
+        "query": "An open source vision language action model for parameter efficient fine tuning on robot tasks",
+        "target": "2406.09246",
+        "rank": 1,
+        "first": "2406.09246",
+        "first_page": 1
+      },
+      {
+        "query": "Use flow matching to produce continuous action chunks for general robot control",
+        "target": "2410.24164",
+        "rank": 1,
+        "first": "2410.24164",
+        "first_page": 3
+      }
+    ]
+  },
+  "hybrid_base": {
+    "top1": 15,
+    "top3": 18,
+    "mrr": 0.7047384365932753,
+    "n": 24,
+    "queries": [
+      {
+        "query": "如何用残差连接解决深层网络的退化问题？",
+        "target": "1512.03385",
+        "rank": 3,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "把一张图片切成固定大小的图块，再像处理单词一样做分类",
+        "target": "2010.11929",
+        "rank": 9,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "How does a detector use bipartite matching to avoid non-maximum suppression?",
+        "target": "2005.12872",
+        "rank": 1,
+        "first": "2005.12872",
+        "first_page": 3
+      },
+      {
+        "query": "Which model predicts a binary mask for each detected object alongside a bounding box?",
+        "target": "1703.06870",
+        "rank": 3,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "遮挡四分之三的图像后，能否只编码可见部分并重建像素？",
+        "target": "2111.06377",
+        "rank": 14,
+        "first": "2501.12948",
+        "first_page": 76
+      },
+      {
+        "query": "Transformer 的核心架构是什么？",
+        "target": "1706.03762",
+        "rank": 1,
+        "first": "1706.03762",
+        "first_page": 1
+      },
+      {
+        "query": "How can I pretrain a bidirectional language encoder by predicting randomly hidden words?",
+        "target": "1810.04805",
+        "rank": 1,
+        "first": "1810.04805",
+        "first_page": 4
+      },
+      {
+        "query": "用孪生网络把句子映射为可比较的语义向量",
+        "target": "1908.10084",
+        "rank": 31,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Combine a sequence generator with an external non-parametric knowledge store for question answering",
+        "target": "2005.11401",
+        "rank": 1,
+        "first": "2005.11401",
+        "first_page": 1
+      },
+      {
+        "query": "大语言模型能否仅通过强化学习获得推理能力，不先做监督微调？",
+        "target": "2501.12948",
+        "rank": 1,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "对比学习如何利用自然语言监督实现零样本图像分类？",
+        "target": "2103.00020",
+        "rank": 2,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Connect a frozen image encoder and a frozen language model via a querying transformer",
+        "target": "2301.12597",
+        "rank": 1,
+        "first": "2301.12597",
+        "first_page": 1
+      },
+      {
+        "query": "How does a pairwise sigmoid objective remove the need for global softmax normalization in image-text training?",
+        "target": "2303.15343",
+        "rank": 1,
+        "first": "2303.15343",
+        "first_page": 3
+      },
+      {
+        "query": "通过视觉指令微调构建能看图对话的助手",
+        "target": "2304.08485",
+        "rank": 4,
+        "first": "2606.19348",
+        "first_page": 57
+      },
+      {
+        "query": "两个网络通过生成器和判别器的极小极大博弈来学习分布",
+        "target": "1406.2661",
+        "rank": 31,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "How can deterministic non-Markovian sampling speed up a diffusion process?",
+        "target": "2010.02502",
+        "rank": 1,
+        "first": "2010.02502",
+        "first_page": 1
+      },
+      {
+        "query": "在自编码器的潜空间执行扩散来降低高分辨率图像合成开销",
+        "target": "2112.10752",
+        "rank": 1,
+        "first": "2112.10752",
+        "first_page": 21
+      },
+      {
+        "query": "What happens when a transformer replaces the U-Net backbone for diffusion?",
+        "target": "2212.09748",
+        "rank": 1,
+        "first": "2212.09748",
+        "first_page": 1
+      },
+      {
+        "query": "Use raw Atari game pixels to train a deep Q network",
+        "target": "1312.5602",
+        "rank": 1,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "用裁剪的概率比限制策略更新幅度",
+        "target": "1707.06347",
+        "rank": 4,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Which off-policy actor critic algorithm maximizes entropy and expected reward?",
+        "target": "1801.01290",
+        "rank": 1,
+        "first": "1801.01290",
+        "first_page": 1
+      },
+      {
+        "query": "如何用互联网视觉语言知识指导真实机器人的动作？",
+        "target": "2307.15818",
+        "rank": 1,
+        "first": "2307.15818",
+        "first_page": 3
+      },
+      {
+        "query": "An open source vision language action model for parameter efficient fine tuning on robot tasks",
+        "target": "2406.09246",
+        "rank": 1,
+        "first": "2406.09246",
+        "first_page": 1
+      },
+      {
+        "query": "Use flow matching to produce continuous action chunks for general robot control",
+        "target": "2410.24164",
+        "rank": 1,
+        "first": "2410.24164",
+        "first_page": 3
+      }
+    ]
+  },
+  "hybrid": {
+    "top1": 23,
+    "top3": 24,
+    "mrr": 0.9722222222222222,
+    "n": 24,
+    "queries": [
+      {
+        "query": "如何用残差连接解决深层网络的退化问题？",
+        "target": "1512.03385",
+        "rank": 1,
+        "first": "1512.03385",
+        "first_page": 2
+      },
+      {
+        "query": "把一张图片切成固定大小的图块，再像处理单词一样做分类",
+        "target": "2010.11929",
+        "rank": 1,
+        "first": "2010.11929",
+        "first_page": 1
+      },
+      {
+        "query": "How does a detector use bipartite matching to avoid non-maximum suppression?",
+        "target": "2005.12872",
+        "rank": 1,
+        "first": "2005.12872",
+        "first_page": 3
+      },
+      {
+        "query": "Which model predicts a binary mask for each detected object alongside a bounding box?",
+        "target": "1703.06870",
+        "rank": 3,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "遮挡四分之三的图像后，能否只编码可见部分并重建像素？",
+        "target": "2111.06377",
+        "rank": 1,
+        "first": "2111.06377",
+        "first_page": 6
+      },
+      {
+        "query": "Transformer 的核心架构是什么？",
+        "target": "1706.03762",
+        "rank": 1,
+        "first": "1706.03762",
+        "first_page": 1
+      },
+      {
+        "query": "How can I pretrain a bidirectional language encoder by predicting randomly hidden words?",
+        "target": "1810.04805",
+        "rank": 1,
+        "first": "1810.04805",
+        "first_page": 4
+      },
+      {
+        "query": "用孪生网络把句子映射为可比较的语义向量",
+        "target": "1908.10084",
+        "rank": 1,
+        "first": "1908.10084",
+        "first_page": 1
+      },
+      {
+        "query": "Combine a sequence generator with an external non-parametric knowledge store for question answering",
+        "target": "2005.11401",
+        "rank": 1,
+        "first": "2005.11401",
+        "first_page": 1
+      },
+      {
+        "query": "大语言模型能否仅通过强化学习获得推理能力，不先做监督微调？",
+        "target": "2501.12948",
+        "rank": 1,
+        "first": "2501.12948",
+        "first_page": 1
+      },
+      {
+        "query": "对比学习如何利用自然语言监督实现零样本图像分类？",
+        "target": "2103.00020",
+        "rank": 1,
+        "first": "2103.00020",
+        "first_page": 30
+      },
+      {
+        "query": "Connect a frozen image encoder and a frozen language model via a querying transformer",
+        "target": "2301.12597",
+        "rank": 1,
+        "first": "2301.12597",
+        "first_page": 1
+      },
+      {
+        "query": "How does a pairwise sigmoid objective remove the need for global softmax normalization in image-text training?",
+        "target": "2303.15343",
+        "rank": 1,
+        "first": "2303.15343",
+        "first_page": 3
+      },
+      {
+        "query": "通过视觉指令微调构建能看图对话的助手",
+        "target": "2304.08485",
+        "rank": 1,
+        "first": "2304.08485",
+        "first_page": 1
+      },
+      {
+        "query": "两个网络通过生成器和判别器的极小极大博弈来学习分布",
+        "target": "1406.2661",
+        "rank": 1,
+        "first": "1406.2661",
+        "first_page": 3
+      },
+      {
+        "query": "How can deterministic non-Markovian sampling speed up a diffusion process?",
+        "target": "2010.02502",
+        "rank": 1,
+        "first": "2010.02502",
+        "first_page": 1
+      },
+      {
+        "query": "在自编码器的潜空间执行扩散来降低高分辨率图像合成开销",
+        "target": "2112.10752",
+        "rank": 1,
+        "first": "2112.10752",
+        "first_page": 1
+      },
+      {
+        "query": "What happens when a transformer replaces the U-Net backbone for diffusion?",
+        "target": "2212.09748",
+        "rank": 1,
+        "first": "2212.09748",
+        "first_page": 1
+      },
+      {
+        "query": "Use raw Atari game pixels to train a deep Q network",
+        "target": "1312.5602",
+        "rank": 1,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "用裁剪的概率比限制策略更新幅度",
+        "target": "1707.06347",
+        "rank": 1,
+        "first": "1707.06347",
+        "first_page": 1
+      },
+      {
+        "query": "Which off-policy actor critic algorithm maximizes entropy and expected reward?",
+        "target": "1801.01290",
+        "rank": 1,
+        "first": "1801.01290",
+        "first_page": 1
+      },
+      {
+        "query": "如何用互联网视觉语言知识指导真实机器人的动作？",
+        "target": "2307.15818",
+        "rank": 1,
+        "first": "2307.15818",
+        "first_page": 1
+      },
+      {
+        "query": "An open source vision language action model for parameter efficient fine tuning on robot tasks",
+        "target": "2406.09246",
+        "rank": 1,
+        "first": "2406.09246",
+        "first_page": 1
+      },
+      {
+        "query": "Use flow matching to produce continuous action chunks for general robot control",
+        "target": "2410.24164",
+        "rank": 1,
+        "first": "2410.24164",
+        "first_page": 3
+      }
+    ]
+  },
+  "topics": {
+    "correct": 46,
+    "semantic_correct": 39,
+    "n": 50,
+    "files": [
+      {
+        "id": "1506.02640",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.03651107788085939
+      },
+      {
+        "id": "1512.03385",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.050449116230011026
+      },
+      {
+        "id": "1703.06870",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.04666510105133059
+      },
+      {
+        "id": "2005.12872",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.050922780036926296
+      },
+      {
+        "id": "2010.11929",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.052166922092437784
+      },
+      {
+        "id": "2304.02643",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "生成模型",
+        "margin": 0.0004945993423461914
+      },
+      {
+        "id": "2304.07193",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.016937031745910658
+      },
+      {
+        "id": "2311.06242",
+        "reference": "多模态",
+        "prediction": "CV",
+        "semantic": "多模态",
+        "margin": 0.00031508445739747426
+      },
+      {
+        "id": "2506.09985",
+        "reference": "具身智能",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.019704341888427734
+      },
+      {
+        "id": "2508.10104",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "生成模型",
+        "margin": 0.006495966911315931
+      },
+      {
+        "id": "2511.16719",
+        "reference": "CV",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.03300620555877687
+      },
+      {
+        "id": "2603.14482",
+        "reference": "具身智能",
+        "prediction": "CV",
+        "semantic": "CV",
+        "margin": 0.008789479732513428
+      },
+      {
+        "id": "1706.03762",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "多模态",
+        "margin": 0.021632759571075466
+      },
+      {
+        "id": "1810.04805",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "NLP",
+        "margin": 0.051203413009643595
+      },
+      {
+        "id": "1908.10084",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "NLP",
+        "margin": 0.043623402118682875
+      },
+      {
+        "id": "2004.04906",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "NLP",
+        "margin": 0.032666816711425795
+      },
+      {
+        "id": "2005.11401",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "NLP",
+        "margin": 0.028324558734893812
+      },
+      {
+        "id": "2005.14165",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "NLP",
+        "margin": 0.021467998027801527
+      },
+      {
+        "id": "2407.21783",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "多模态",
+        "margin": 0.001661314964294447
+      },
+      {
+        "id": "2501.12948",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "RL",
+        "margin": 0.006853594779968275
+      },
+      {
+        "id": "2505.09388",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "多模态",
+        "margin": 0.025950460433959988
+      },
+      {
+        "id": "2606.19348",
+        "reference": "NLP",
+        "prediction": "NLP",
+        "semantic": "多模态",
+        "margin": 0.005010976791381849
+      },
+      {
+        "id": "1312.5602",
+        "reference": "RL",
+        "prediction": "RL",
+        "semantic": "RL",
+        "margin": 0.0479985022544861
+      },
+      {
+        "id": "1707.06347",
+        "reference": "RL",
+        "prediction": "RL",
+        "semantic": "RL",
+        "margin": 0.04077747344970706
+      },
+      {
+        "id": "1801.01290",
+        "reference": "RL",
+        "prediction": "RL",
+        "semantic": "RL",
+        "margin": 0.04281771183013916
+      },
+      {
+        "id": "1803.10122",
+        "reference": "RL",
+        "prediction": "RL",
+        "semantic": "多模态",
+        "margin": 0.004533483982086195
+      },
+      {
+        "id": "2307.15818",
+        "reference": "具身智能",
+        "prediction": "具身智能",
+        "semantic": "具身智能",
+        "margin": 0.04554065942764285
+      },
+      {
+        "id": "2406.09246",
+        "reference": "具身智能",
+        "prediction": "具身智能",
+        "semantic": "具身智能",
+        "margin": 0.032576053142547634
+      },
+      {
+        "id": "2410.24164",
+        "reference": "具身智能",
+        "prediction": "具身智能",
+        "semantic": "具身智能",
+        "margin": 0.043781294822692884
+      },
+      {
+        "id": "2605.30280",
+        "reference": "具身智能",
+        "prediction": "具身智能",
+        "semantic": "具身智能",
+        "margin": 0.037532417774200466
+      },
+      {
+        "id": "2103.00020",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.02061319351196289
+      },
+      {
+        "id": "2111.06377",
+        "reference": "CV",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.005400598049163818
+      },
+      {
+        "id": "2201.12086",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.08434085369110111
+      },
+      {
+        "id": "2204.14198",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.03615504503250122
+      },
+      {
+        "id": "2301.12597",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.026021168231964098
+      },
+      {
+        "id": "2303.08774",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.004225373268127441
+      },
+      {
+        "id": "2303.15343",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.037130653858184814
+      },
+      {
+        "id": "2304.08485",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.03403006553649901
+      },
+      {
+        "id": "2502.14786",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.02353359699249269
+      },
+      {
+        "id": "2511.21631",
+        "reference": "多模态",
+        "prediction": "多模态",
+        "semantic": "多模态",
+        "margin": 0.03986847400665283
+      },
+      {
+        "id": "1312.6114",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.042548313140869154
+      },
+      {
+        "id": "1406.2661",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.05828846931457521
+      },
+      {
+        "id": "2006.11239",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.08853307247161868
+      },
+      {
+        "id": "2010.02502",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.07922318458557132
+      },
+      {
+        "id": "2112.10752",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.07575629472732548
+      },
+      {
+        "id": "2209.03003",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.0470589089393616
+      },
+      {
+        "id": "2210.02747",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.09504309177398684
+      },
+      {
+        "id": "2212.09748",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.05610343694686892
+      },
+      {
+        "id": "2503.20314",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.04978075504302981
+      },
+      {
+        "id": "2607.19064",
+        "reference": "生成模型",
+        "prediction": "生成模型",
+        "semantic": "生成模型",
+        "margin": 0.03647714853286743
+      }
+    ]
+  }
+}

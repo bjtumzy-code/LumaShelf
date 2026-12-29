@@ -1,94 +1,511 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LumaShelf · 本地资料库</title>
-<style>
-:root{--ink:#182f2a;--green:#14614f;--muted:#62746e;--line:#d9dfd8;--paper:#f8f8f3}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px -apple-system,"PingFang SC",sans-serif;color:var(--ink)}
-header,nav,form,.row,header div{display:flex;align-items:center}header{padding:0 5%;border-bottom:1px solid var(--line);justify-content:space-between;height:76px;background:#fff}
-.logo{font:bold 28px Georgia;letter-spacing:-1px;gap:11px}.logo svg{width:35px}
-nav{height:100%;gap:26px}button,input,select{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
-nav button{height:100%;font-weight:550;color:var(--muted);border-bottom:3px solid transparent;padding:4px 5px 0}nav button.on{color:var(--green);border-color:var(--green)}
-#info{font-size:13px;color:var(--muted)}main{width:min(1120px,90%);margin:36px auto}
-form{background:#fff;border:1px solid #b9c9c0;box-shadow:0 4px 16px #183a2710;border-radius:12px;padding:8px;gap:14px}
-form svg{width:24px;margin-left:12px}input{flex:1;min-width:0;cursor:text;font-size:18px;outline:0}form:focus-within{border-color:var(--green)}
-form button{padding:13px 28px;background:var(--green);color:white;border-radius:7px;font-weight:600}select{padding:8px 12px;border-left:1px solid var(--line);font-size:14px}
-.row{justify-content:space-between;margin:26px 0 16px}h1{margin:0;font-size:20px;letter-spacing:.4px}small,.meta{color:var(--muted);font:13px -apple-system,sans-serif}
-.papers article{padding:22px;display:flex;gap:24px;border:1px solid var(--line);border-radius:12px;background:white;margin-bottom:15px}
-.cover{width:138px;height:175px;border:1px solid #e1e1d9;box-shadow:2px 3px 5px #112e2310;object-fit:cover;object-position:top;cursor:zoom-in}
-h2{margin:10px 0 8px;font:600 23px/1.18 Georgia,serif;letter-spacing:-.4px}
-p{line-height:1.6;color:#41544f;margin:6px 0 12px;overflow-wrap:anywhere}
-b{color:var(--green)}.meta{display:flex;align-items:center;gap:14px}.meta span:last-child{margin-left:auto}
-.link{padding:0;color:var(--green);font-weight:600;font-size:14px}
-.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-figure{margin:0}figure img{width:100%;aspect-ratio:1.68;object-fit:cover;border-radius:9px;background:#e6e7df;cursor:zoom-in}figcaption{display:flex;gap:10px;margin-top:9px;font-size:13px}figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}figcaption small{margin-left:auto}
-dialog{border:0;padding:10px;border-radius:12px;max-height:94vh}dialog img{max-height:83vh;max-width:85vw;display:block}dialog::backdrop{background:#0a1816cf}dialog button{display:block;padding:8px;margin:auto}
-details{background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}summary{cursor:pointer;padding:15px 20px;font-weight:600;color:var(--green)}.file{padding:12px 20px;border-top:1px solid var(--line);display:flex;text-align:left;gap:24px;width:100%}.file small{min-width:140px}.file:hover,figure:hover img,form button:hover{filter:brightness(.93)}
-[hidden]{display:none!important}
-@media(max-width:780px){header{height:auto;flex-wrap:wrap;padding-top:15px}nav{order:3;width:100%;height:54px;justify-content:space-between;gap:4px}.logo{font-size:22px}main{margin:22px auto}form{gap:5px}form svg{display:none}form button{padding:10px 14px}select{padding:4px}input{font-size:15px}.cover{display:none}.papers article{padding:15px}.images{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.meta{flex-wrap:wrap;gap:6px}h2{font-size:19px}.file{flex-direction:column;gap:5px}#method{display:none}figcaption{flex-wrap:wrap}}
-</style>
-<header><div class="logo"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#14614f"/><path d="M9 9v18m6-18v18m6-17 6 16" stroke="#fffefa" stroke-width="3"/><circle cx="27" cy="9" r="3" fill="#fdc65e"/></svg>LumaShelf</div>
-<nav><button class="on" data-kind="paper">论文检索</button><button data-kind="image">以文搜图</button><button data-kind="files">归档目录</button></nav><div id="info">正在读取本地索引</div></header>
-<main>
-<form><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
-<input aria-label="检索内容" maxlength="500" placeholder="输入问题、论文标题或关键词" required><select aria-label="返回数量"><option value="3">前 3 条</option><option value="6" selected>前 6 条</option><option value="12">前 12 条</option></select><button>检索</button></form>
-<div class="row"><h1>本地论文</h1><small id="method"></small></div><section></section>
-<dialog><img alt="预览"><button>关闭预览</button></dialog>
-</main>
-<script>
-const $=s=>document.querySelector(s),out=$('section'),dlg=$('dialog'),heading=$('h1')
-let kind='paper',all=[],serial=0
-const node=(parent,tag,text='',cls='')=>{let el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
-const url=r=>'/preview?id='+r.id+'&page='+(r.page||1)
-function preview(r){$('dialog img').src=url(r);dlg.showModal()}
-dlg.onclick=()=>dlg.close()
-function thumb(parent,r,cls=''){
- const img=node(parent,'img','',cls);img.src=url(r);img.alt=r.title;img.onclick=()=>preview(r)
-}
-function show(rows,ranked=false){
- out.replaceChildren();out.className=kind==='paper'?'papers':'images'
- if(!rows.length){heading.textContent='当前没有结果，请先在命令行建立索引';return}
- for(let [i,r] of rows.entries()){
- const rank=String(i+1).padStart(2,'0'),score=ranked?r.score.toFixed(4):''
- if(kind==='paper'){
- let card=node(out,'article');thumb(card,r,'cover')
- let box=node(card,'div'),meta=node(box,'div','','meta')
- node(meta,'b',ranked?'#'+rank+'　PDF 第 '+r.page+' 页':'PDF');node(meta,'span',r.name);node(meta,'span',ranked?'排序分 '+score:r.folder)
- node(box,'h2',r.title);if(r.snippet)node(box,'p',r.snippet)
- node(box,'button','查看原页 ↗','link').onclick=()=>preview(r)
- }else{
- let card=node(out,'figure');thumb(card,r);let cap=node(card,'figcaption');node(cap,'b',rank);node(cap,'span',r.name);node(cap,'small',score)
- }
- }}
-function reset(){
- serial++;out.replaceChildren();out.className='';$('form').hidden=kind==='files';$('input').value=''
- if(kind==='files'){
- heading.textContent='论文所在目录';$('#method').textContent='按上级文件夹分组 · 点击文件预览首页'
- let groups=new Map()
- for(const r of all.filter(r=>r.kind==='paper')){if(!groups.has(r.folder))groups.set(r.folder,[]);groups.get(r.folder).push(r)}
- for(const [name,rows] of groups){
- let folder=node(out,'details');folder.open=out.children.length===1
- node(folder,'summary',name+'　·　'+rows.length+' 篇')
- for(const r of rows){let file=node(folder,'button','','file');node(file,'small',r.name);node(file,'span',r.title);file.onclick=()=>preview(r)}
- }
- return}
- const paper=kind==='paper'
- $('input').placeholder=paper?'输入问题、论文标题或关键词':'用一句话描述想找的画面'
- heading.textContent=paper?'本地论文':'本地图片'
- $('#method').textContent=paper?'语义与关键词混合排序 · 同一论文只保留最佳片段':'图文余弦相似度 · 点击图片查看大图'
- show(all.filter(r=>r.kind===kind).slice(0,6))
-}
-document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{ $('nav .on').className='';btn.className='on';kind=btn.dataset.kind;reset() })
-$('form').onsubmit=async e=>{
- e.preventDefault();let id=++serial;heading.textContent='正在本机检索…';out.replaceChildren()
- try{
- let rows=await (await fetch('/search?'+new URLSearchParams({kind,q:$('input').value,k:$('select').value}))).json()
- if(id!==serial)return
- if(rows.error)throw Error(rows.error)
- heading.textContent=(kind==='paper'?'相关论文':'匹配图片')+' · '+rows.length
- show(rows,true)
- }catch(err){if(id===serial)heading.textContent=err.message}
-}
-fetch('/inventory').then(r=>r.json()).then(data=>{all=data;let n=all.filter(r=>r.kind==='paper').length;$('#info').textContent=n+' 篇论文　/　'+(all.length-n)+' 张图片';reset()})
-</script>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>LumaShelf · 本地资料库</title>
+  <style>
+    :root {
+      --ink: #182f2a;
+      --green: #14614f;
+      --muted: #62746e;
+      --line: #d9dfd8;
+      --paper: #f8f8f3;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      font:
+        15px -apple-system,
+        "PingFang SC",
+        sans-serif;
+      color: var(--ink);
+    }
+    header,
+    nav,
+    form,
+    .row,
+    header div {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      padding: 0 5%;
+      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+      height: 76px;
+      background: #fff;
+    }
+    .logo {
+      font: bold 28px Georgia;
+      letter-spacing: -1px;
+      gap: 11px;
+    }
+    .logo svg {
+      width: 35px;
+    }
+    nav {
+      height: 100%;
+      gap: 26px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    nav button {
+      height: 100%;
+      font-weight: 550;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      padding: 4px 5px 0;
+    }
+    nav button.on {
+      color: var(--green);
+      border-color: var(--green);
+    }
+    #info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    main {
+      width: min(1120px, 90%);
+      margin: 36px auto;
+    }
+    form {
+      background: #fff;
+      border: 1px solid #b9c9c0;
+      box-shadow: 0 4px 16px #183a2710;
+      border-radius: 12px;
+      padding: 8px;
+      gap: 14px;
+    }
+    form svg {
+      width: 24px;
+      margin-left: 12px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      cursor: text;
+      font-size: 18px;
+      outline: 0;
+    }
+    form:focus-within {
+      border-color: var(--green);
+    }
+    form button {
+      padding: 13px 28px;
+      background: var(--green);
+      color: white;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    select {
+      padding: 8px 12px;
+      border-left: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .row {
+      justify-content: space-between;
+      margin: 26px 0 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+    }
+    small,
+    .meta {
+      color: var(--muted);
+      font:
+        13px -apple-system,
+        sans-serif;
+    }
+    .papers article {
+      padding: 22px;
+      display: flex;
+      gap: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      margin-bottom: 15px;
+    }
+    .cover {
+      width: 138px;
+      height: 175px;
+      border: 1px solid #e1e1d9;
+      box-shadow: 2px 3px 5px #112e2310;
+      object-fit: cover;
+      object-position: top;
+      cursor: zoom-in;
+    }
+    h2 {
+      margin: 10px 0 8px;
+      font:
+        600 23px/1.18 Georgia,
+        serif;
+      letter-spacing: -0.4px;
+    }
+    p {
+      line-height: 1.6;
+      color: #41544f;
+      margin: 6px 0 12px;
+      overflow-wrap: anywhere;
+    }
+    b {
+      color: var(--green);
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .meta span:last-child {
+      margin-left: auto;
+    }
+    .link {
+      padding: 0;
+      color: var(--green);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .images {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    figure {
+      margin: 0;
+    }
+    figure img {
+      width: 100%;
+      aspect-ratio: 1.68;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #e6e7df;
+      cursor: zoom-in;
+    }
+    figcaption {
+      display: flex;
+      gap: 10px;
+      margin-top: 9px;
+      font-size: 13px;
+    }
+    figcaption span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    figcaption small {
+      margin-left: auto;
+    }
+    dialog {
+      border: 0;
+      padding: 10px;
+      border-radius: 12px;
+      max-height: 94vh;
+    }
+    dialog img {
+      max-height: 83vh;
+      max-width: 85vw;
+      display: block;
+    }
+    dialog::backdrop {
+      background: #0a1816cf;
+    }
+    dialog button {
+      display: block;
+      padding: 8px;
+      margin: auto;
+    }
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      padding: 15px 20px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .file {
+      padding: 12px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      text-align: left;
+      gap: 24px;
+      width: 100%;
+    }
+    .file small {
+      min-width: 140px;
+    }
+    .file:hover,
+    figure:hover img,
+    form button:hover {
+      filter: brightness(0.93);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 780px) {
+      header {
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 15px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        height: 54px;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      main {
+        margin: 22px auto;
+      }
+      form {
+        gap: 5px;
+      }
+      form svg {
+        display: none;
+      }
+      form button {
+        padding: 10px 14px;
+      }
+      select {
+        padding: 4px;
+      }
+      input {
+        font-size: 15px;
+      }
+      .cover {
+        display: none;
+      }
+      .papers article {
+        padding: 15px;
+      }
+      .images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+      .meta {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      .file {
+        flex-direction: column;
+        gap: 5px;
+      }
+      #method {
+        display: none;
+      }
+      figcaption {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#14614f" />
+        <path d="M9 9v18m6-18v18m6-17 6 16" stroke="#fffefa" stroke-width="3" />
+        <circle cx="27" cy="9" r="3" fill="#fdc65e" /></svg
+      >LumaShelf
+    </div>
+    <nav>
+      <button class="on" data-kind="paper">论文检索</button
+      ><button data-kind="image">以文搜图</button
+      ><button data-kind="files">归档目录</button>
+    </nav>
+    <div id="info">正在读取本地索引</div>
+  </header>
+  <main>
+    <form>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="m16 16 6 6" />
+      </svg>
+      <input
+        aria-label="检索内容"
+        maxlength="500"
+        placeholder="输入问题、论文标题或关键词"
+        required
+      /><select aria-label="返回数量">
+        <option value="3">前 3 条</option>
+        <option value="6" selected>前 6 条</option>
+        <option value="12">前 12 条</option></select
+      ><button>检索</button>
+    </form>
+    <div class="row">
+      <h1>本地论文</h1>
+      <small id="method"></small>
+    </div>
+    <section></section>
+    <dialog><img alt="预览" /><button>关闭预览</button></dialog>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      out = $("section"),
+      dlg = $("dialog"),
+      heading = $("h1");
+    let kind = "paper",
+      all = [],
+      serial = 0;
+    const node = (parent, tag, text = "", cls = "") => {
+      let el = document.createElement(tag);
+      el.textContent = text;
+      el.className = cls;
+      parent.append(el);
+      return el;
+    };
+    const url = (r) => "/preview?id=" + r.id + "&page=" + (r.page || 1);
+    function preview(r) {
+      $("dialog img").src = url(r);
+      dlg.showModal();
+    }
+    dlg.onclick = () => dlg.close();
+    function thumb(parent, r, cls = "") {
+      const img = node(parent, "img", "", cls);
+      img.src = url(r);
+      img.alt = r.title;
+      img.onclick = () => preview(r);
+    }
+    function show(rows, ranked = false) {
+      out.replaceChildren();
+      out.className = kind === "paper" ? "papers" : "images";
+      if (!rows.length) {
+        heading.textContent = "当前没有结果，请先在命令行建立索引";
+        return;
+      }
+      for (let [i, r] of rows.entries()) {
+        const rank = String(i + 1).padStart(2, "0"),
+          score = ranked ? r.score.toFixed(4) : "";
+        if (kind === "paper") {
+          let card = node(out, "article");
+          thumb(card, r, "cover");
+          let box = node(card, "div"),
+            meta = node(box, "div", "", "meta");
+          node(
+            meta,
+            "b",
+            ranked ? "#" + rank + "　PDF 第 " + r.page + " 页" : "PDF",
+          );
+          node(meta, "span", r.name);
+          node(meta, "span", ranked ? "排序分 " + score : r.folder);
+          node(box, "h2", r.title);
+          if (r.snippet) node(box, "p", r.snippet);
+          node(box, "button", "查看原页 ↗", "link").onclick = () => preview(r);
+        } else {
+          let card = node(out, "figure");
+          thumb(card, r);
+          let cap = node(card, "figcaption");
+          node(cap, "b", rank);
+          node(cap, "span", r.name);
+          node(cap, "small", score);
+        }
+      }
+    }
+    function reset() {
+      serial++;
+      out.replaceChildren();
+      out.className = "";
+      $("form").hidden = kind === "files";
+      $("input").value = "";
+      if (kind === "files") {
+        heading.textContent = "论文所在目录";
+        $("#method").textContent = "按上级文件夹分组 · 点击文件预览首页";
+        let groups = new Map();
+        for (const r of all.filter((r) => r.kind === "paper")) {
+          if (!groups.has(r.folder)) groups.set(r.folder, []);
+          groups.get(r.folder).push(r);
+        }
+        for (const [name, rows] of groups) {
+          let folder = node(out, "details");
+          folder.open = out.children.length === 1;
+          node(folder, "summary", name + "　·　" + rows.length + " 篇");
+          for (const r of rows) {
+            let file = node(folder, "button", "", "file");
+            node(file, "small", r.name);
+            node(file, "span", r.title);
+            file.onclick = () => preview(r);
+          }
+        }
+        return;
+      }
+      const paper = kind === "paper";
+      $("input").placeholder = paper
+        ? "输入问题、论文标题或关键词"
+        : "用一句话描述想找的画面";
+      heading.textContent = paper ? "本地论文" : "本地图片";
+      $("#method").textContent = paper
+        ? "语义与关键词混合排序 · 同一论文只保留最佳片段"
+        : "图文余弦相似度 · 点击图片查看大图";
+      show(all.filter((r) => r.kind === kind).slice(0, 6));
+    }
+    document.querySelectorAll("nav button").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          $("nav .on").className = "";
+          btn.className = "on";
+          kind = btn.dataset.kind;
+          reset();
+        }),
+    );
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      let id = ++serial;
+      heading.textContent = "正在本机检索…";
+      out.replaceChildren();
+      try {
+        let rows = await (
+          await fetch(
+            "/search?" +
+              new URLSearchParams({
+                kind,
+                q: $("input").value,
+                k: $("select").value,
+              }),
+          )
+        ).json();
+        if (id !== serial) return;
+        if (rows.error) throw Error(rows.error);
+        heading.textContent =
+          (kind === "paper" ? "相关论文" : "匹配图片") + " · " + rows.length;
+        show(rows, true);
+      } catch (err) {
+        if (id === serial) heading.textContent = err.message;
+      }
+    };
+    fetch("/inventory")
+      .then((r) => r.json())
+      .then((data) => {
+        all = data;
+        let n = all.filter((r) => r.kind === "paper").length;
+        $("#info").textContent =
+          n + " 篇论文　/　" + (all.length - n) + " 张图片";
+        reset();
+      });
+  </script>
 </html>

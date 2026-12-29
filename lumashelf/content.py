@@ -61,6 +61,8 @@ def title_of(pdf, fallback):
     if lines:
         size = max(x[0] for x in lines)
         title = " ".join(t for s, t in lines if s >= size * 0.90)[:220]
+        if title.endswith((":", "：")):
+            title = " ".join(t for s, t in lines if s >= size * 0.82)[:220]
         if size >= 13 and len(title) >= 5:
             return re.sub(r" Abstract$", "", title)
     meta = clean(pdf.metadata.get("title") or "")

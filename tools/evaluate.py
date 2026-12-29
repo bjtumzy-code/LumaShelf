@@ -18,16 +18,19 @@ ZH = "人|自行车|汽车|摩托车|飞机|公交车|火车|卡车|船|红绿�
 TOPICS = ["CV", "NLP", "多模态", "生成模型", "RL", "具身智能"]
 
 
-def report_paper(db, papers):
-    refs = json.loads((HERE / "papers.json").read_text())
-    qs = json.loads((HERE / "queries.json").read_text())
+def report_paper(db, papers, additional=False):
+    refs = json.loads((HERE / "papers.json").read_text(encoding="utf8"))
+    query_file = "additional.json" if additional else "queries.json"
+    qs = json.loads((HERE / query_file).read_text(encoding="utf8"))
+    if not {k for _, k in qs}.issubset(refs):
+        raise ValueError("查询集中的目标文献不在课程清单中")
     engine = index.Search(db, "paper")
     paths = content.files(papers, "paper")
     assert len(paths) == 50 and set(refs) == {p.stem for p in paths}
     assert {r[0]["path"] for r in engine.rows} == set(map(str, paths))
     vectors = models.text_vectors([q for q, _ in qs])
     output = {}
-    for mode in ["lexical", "dense", "hybrid"]:
+    for mode in ["lexical", "dense", "hybrid_base", "hybrid"]:
         rows = []
         for (q, key), vec in zip(qs, vectors, strict=True):
             hits = engine.query(q, 50, mode, vec)
@@ -49,6 +52,8 @@ def report_paper(db, papers):
             n=len(rows),
             queries=rows,
         )
+    if additional:
+        return output
     labels = dict(
         zip(
             refs,
@@ -63,12 +68,14 @@ def report_paper(db, papers):
             id=Path(r["path"]).stem,
             reference=labels[Path(r["path"]).stem],
             prediction=r["topic"],
+            semantic=r["semantic_topic"],
             margin=r["margin"],
         )
         for r in rows
     ]
     output["topics"] = dict(
         correct=sum(r["reference"] == r["prediction"] for r in decisions),
+        semantic_correct=sum(r["reference"] == r["semantic"] for r in decisions),
         n=len(rows),
         files=decisions,
     )
@@ -83,7 +90,7 @@ def report_images(db, labels):
     for stem in stems:
         p = labels / (stem + ".txt")
         if p.exists():
-            for line in p.read_text().splitlines():
+            for line in p.read_text(encoding="utf8").splitlines():
                 if line.strip():
                     positives[int(line.split()[0])].add(stem)
     ids = [i for i, b in enumerate(positives) if b]
@@ -91,12 +98,12 @@ def report_images(db, labels):
         raise ValueError("没有找到对应的 COCO128 标注")
     output = {}
     for lang, queries in [
+        ("zh_single", [f"一张包含{ZH[i]}的照片" for i in ids]),
         ("zh", [f"一张包含{ZH[i]}的照片" for i in ids]),
-        ("en", [f"a photo of a {EN[i]}" for i in ids]),
+        ("en", [f"a photo of {'an' if EN[i][0] in 'aeiou' else 'a'} {EN[i]}" for i in ids]),
     ]:
-        vectors = np.vstack(
-            [models.visual_vectors(queries[i : i + 16]) for i in range(0, len(ids), 16)]
-        )
+        encode = models.visual_vectors if lang == "zh_single" else models.image_queries
+        vectors = np.vstack([encode(queries[i : i + 16]) for i in range(0, len(ids), 16)])
         rows = []
         for idx, q, v in zip(ids, queries, vectors, strict=True):
             order = [Path(r["path"]).stem for r in engine.query(q, len(stems), vector=v)]
@@ -125,6 +132,7 @@ def report_images(db, labels):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--home", type=Path)
+    p.add_argument("--additional", action="store_true", help="改用额外的12条检索问题")
     p.add_argument("--papers", type=Path)
     p.add_argument("--labels", type=Path)
     p.add_argument("--output", type=Path, required=True)
@@ -132,7 +140,7 @@ if __name__ == "__main__":
     db = index.database(args.home)
     result = {}
     if args.papers:
-        result.update(report_paper(db, args.papers))
+        result.update(report_paper(db, args.papers, args.additional))
     if args.labels:
         result.update(report_images(db, args.labels))
     if not result:

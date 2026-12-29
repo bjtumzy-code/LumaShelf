@@ -152,3 +152,35 @@ class System(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
         run = subprocess.run(cmd + ["search_paper", "x", "-k", "0"], capture_output=True)
         self.assertNotEqual(run.returncode, 0)
+
+    def test_caption_compaction(self):
+        with patch.object(models, "visual_vectors", side_effect=fake) as model:
+            out = models.image_queries(["一张包含自行车的照片", "train"])
+            self.assertEqual(model.call_args_list[-1].args[0], ["自行车"])
+            np.testing.assert_allclose(np.linalg.norm(out, axis=1), 1, atol=1e-6)
+
+    def test_evaluation_targets(self):
+        import json
+
+        root = Path(__file__).resolve().parents[1] / "tools"
+
+        def read(name):
+            return json.loads((root / name).read_text(encoding="utf8"))
+
+        refs = read("papers.json")
+        first = {k for q, k in read("queries.json")}
+        second = {k for q, k in read("additional.json")}
+        self.assertEqual((len(refs), len(first), len(second)), (50, 24, 12))
+        self.assertTrue(first.isdisjoint(second))
+        self.assertTrue((first | second).issubset(refs))
+
+    def test_rank_bilingual(self):
+        for name, title in [("x.pdf", "Residual learning"), ("y.pdf", "Translation")]:
+            p = self.src / name
+            p.write_bytes(b"placeholder")
+            index.store(
+                self.db, p, "paper", title, index.stamp(p), [(1, title)], np.array([[0.0, 1.0]])
+            )
+        engine = index.Search(self.db, "paper")
+        self.assertEqual(engine.query("残差")[0]["title"], "Residual learning")
+        self.assertEqual(engine.query("翻译")[0]["title"], "Translation")

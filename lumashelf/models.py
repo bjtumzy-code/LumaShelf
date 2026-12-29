@@ -95,3 +95,26 @@ def visual_vectors(values, *, images=False):
             )
             features = model.get_text_features(input_ids=x.input_ids.to(model.device))
     return normalize(features.float().cpu().numpy())
+
+
+def image_queries(queries):
+    """Average two formulations of a Chinese caption, without translating it."""
+    import re
+
+    result = visual_vectors(queries)
+    variants, positions = [], []
+    for i, query in enumerate(queries):
+        if not re.search(r"[\u4e00-\u9fff]", query):
+            continue
+        short = re.sub(
+            r"^(?:请)?(?:帮我)?(?:查找|搜索|找出|找|给我)?(?:一张|一幅|一些)?(?:含有|包含|拍有|有)?",
+            "",
+            query.strip(),
+        )
+        short = re.sub(r"(?:的)?(?:图片|照片|图像|相片)[。！]?$", "", short)
+        if short:
+            variants.append(short if short != query else f"一张包含{short}的照片")
+            positions.append(i)
+    if positions:
+        result[positions] += visual_vectors(variants)
+    return normalize(result)

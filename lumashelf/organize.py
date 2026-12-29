@@ -65,6 +65,81 @@ def describe(t):
     return next((description for labels, description in GROUPS if t.casefold() in labels), t)
 
 
+# Short generic evidence phrases disambiguate closely related domain names.
+CUES = {
+    "cv": (
+        "image recognition",
+        "object detection",
+        "segmentation",
+        "visual features",
+        "image classification",
+        "visual representation",
+        "vision backbone",
+        "image patches",
+        "图像分类",
+        "目标检测",
+        "图像分割",
+    ),
+    "nlp": (
+        "language model",
+        "llm",
+        "machine translation",
+        "language understanding",
+        "sequence transduction",
+        "question answering",
+        "sentence embeddings",
+        "text generation",
+        "语言模型",
+        "机器翻译",
+    ),
+    "rl": (
+        "reinforcement learning",
+        "policy gradient",
+        "actor-critic",
+        "cumulative reward",
+        "agent's policy",
+        "policy optimization",
+        "强化学习",
+        "策略梯度",
+    ),
+    "multimodal": (
+        "vision-language",
+        "image-text",
+        "vision and language",
+        "visual question answering",
+        "multimodal",
+        "image captioning",
+        "多模态",
+        "图文对",
+    ),
+    "generative": (
+        "image generation",
+        "generative model",
+        "diffusion model",
+        "image synthesis",
+        "video generation",
+        "variational inference",
+        "图像合成",
+        "生成模型",
+    ),
+    "robotics": (
+        "robot",
+        "manipulation",
+        "embodied",
+        "vision-language-action",
+        "robotic control",
+        "机器人",
+        "具身智能",
+    ),
+}
+
+
+def evidence(topic, text):
+    name = next((labels[0] for labels, _ in GROUPS if topic.casefold() in labels), None)
+    cues = CUES.get(name, (topic.casefold(),))
+    return [phrase for phrase in cues if phrase in text.casefold()][:3]
+
+
 def classify(paths, topics):
     valid, errors = [], []
     for p in paths:
@@ -80,13 +155,17 @@ def classify(paths, topics):
     summaries = models.text_vectors([f"{t}. {a}" for _, t, a in valid], "passage")
     scores = (0.35 * titles + 0.65 * summaries) @ labels.T
     rows = []
-    for (p, title, _), s in zip(valid, scores, strict=True):
+    for (p, title, abstract), raw in zip(valid, scores, strict=True):
+        cues = [evidence(t, title + " " + abstract) for t in topics]
+        s = raw + 0.015 * np.array([len(words) for words in cues])
         order = np.argsort(-s, kind="stable")
         rows.append(
             dict(
                 path=str(p),
                 title=title,
                 topic=topics[order[0]],
+                semantic_topic=topics[int(raw.argmax())],
+                evidence=cues[order[0]],
                 score=float(s[order[0]]),
                 alternative=topics[order[1]] if len(topics) > 1 else None,
                 margin=float(s[order[0]] - s[order[1]]) if len(topics) > 1 else None,

@@ -16,7 +16,7 @@
  ["两个网络通过生成器和判别器的极小极大博弈来学习分布","1406.2661"],
  ["How can deterministic non-Markovian sampling speed up a diffusion process?","2010.02502"],
  ["在自编码器的潜空间执行扩散来降低高分辨率图像合成开销","2112.10752"],
- ["What happens when a transformer replaces the U-Net backbone for diffusion?","2212.09747"],
+ ["What happens when a transformer replaces the U-Net backbone for diffusion?","2212.09748"],
  ["Use raw Atari game pixels to train a deep Q network","1312.5602"],
  ["用裁剪的概率比限制策略更新幅度","1707.06347"],
  ["Which off-policy actor critic algorithm maximizes entropy and expected reward?","1801.01290"],

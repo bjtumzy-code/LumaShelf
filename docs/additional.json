@@ -1,0 +1,370 @@
+{
+  "lexical": {
+    "top1": 5,
+    "top3": 7,
+    "mrr": 0.5300912159735689,
+    "n": 12,
+    "queries": [
+      {
+        "query": "只用一个网络直接回归边界框，实现实时目标检测",
+        "target": "1506.02640",
+        "rank": 5,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "How can a point or a box prompt produce a segmentation mask for an unfamiliar object?",
+        "target": "2304.02643",
+        "rank": 1,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "怎样依靠上下文中给出的几个示例完成新语言任务而不更新参数？",
+        "target": "2005.14165",
+        "rank": 17,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Which open-domain QA retriever learns two encoders for questions and passages instead of BM25?",
+        "target": "2004.04906",
+        "rank": 1,
+        "first": "2004.04906",
+        "first_page": 7
+      },
+      {
+        "query": "交错输入图片和文字的少样本视觉语言模型如何使用门控交叉注意力？",
+        "target": "2204.14198",
+        "rank": 25,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Can we bootstrap vision-language training data by generating and filtering synthetic captions?",
+        "target": "2201.12086",
+        "rank": 1,
+        "first": "2201.12086",
+        "first_page": 4
+      },
+      {
+        "query": "用重参数化技巧学习近似后验分布的变分推断方法",
+        "target": "1312.6114",
+        "rank": 2,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "Learn the velocity field of a continuous normalizing flow without running a simulation during training",
+        "target": "2210.02747",
+        "rank": 2,
+        "first": "2209.03003",
+        "first_page": 19
+      },
+      {
+        "query": "如何通过反复拉直概率分布之间的运输轨迹加速生成？",
+        "target": "2209.03003",
+        "rank": 26,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Can a controller learn to play inside a recurrent model of its environment using imagined rollouts?",
+        "target": "1803.10122",
+        "rank": 1,
+        "first": "1803.10122",
+        "first_page": 5
+      },
+      {
+        "query": "开放的大规模视频生成模型如何同时支持文本生成视频和图像生成视频？",
+        "target": "2503.20314",
+        "rank": 42,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "How does a self-supervised video model learn to plan robot actions using latent predictions?",
+        "target": "2506.09985",
+        "rank": 1,
+        "first": "2506.09985",
+        "first_page": 3
+      }
+    ]
+  },
+  "dense": {
+    "top1": 7,
+    "top3": 9,
+    "mrr": 0.6994047619047619,
+    "n": 12,
+    "queries": [
+      {
+        "query": "只用一个网络直接回归边界框，实现实时目标检测",
+        "target": "1506.02640",
+        "rank": 1,
+        "first": "1506.02640",
+        "first_page": 7
+      },
+      {
+        "query": "How can a point or a box prompt produce a segmentation mask for an unfamiliar object?",
+        "target": "2304.02643",
+        "rank": 1,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "怎样依靠上下文中给出的几个示例完成新语言任务而不更新参数？",
+        "target": "2005.14165",
+        "rank": 7,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Which open-domain QA retriever learns two encoders for questions and passages instead of BM25?",
+        "target": "2004.04906",
+        "rank": 1,
+        "first": "2004.04906",
+        "first_page": 5
+      },
+      {
+        "query": "交错输入图片和文字的少样本视觉语言模型如何使用门控交叉注意力？",
+        "target": "2204.14198",
+        "rank": 8,
+        "first": "2606.19348",
+        "first_page": 57
+      },
+      {
+        "query": "Can we bootstrap vision-language training data by generating and filtering synthetic captions?",
+        "target": "2201.12086",
+        "rank": 1,
+        "first": "2201.12086",
+        "first_page": 9
+      },
+      {
+        "query": "用重参数化技巧学习近似后验分布的变分推断方法",
+        "target": "1312.6114",
+        "rank": 8,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Learn the velocity field of a continuous normalizing flow without running a simulation during training",
+        "target": "2210.02747",
+        "rank": 1,
+        "first": "2210.02747",
+        "first_page": 1
+      },
+      {
+        "query": "如何通过反复拉直概率分布之间的运输轨迹加速生成？",
+        "target": "2209.03003",
+        "rank": 2,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Can a controller learn to play inside a recurrent model of its environment using imagined rollouts?",
+        "target": "1803.10122",
+        "rank": 2,
+        "first": "1312.5602",
+        "first_page": 1
+      },
+      {
+        "query": "开放的大规模视频生成模型如何同时支持文本生成视频和图像生成视频？",
+        "target": "2503.20314",
+        "rank": 1,
+        "first": "2503.20314",
+        "first_page": 1
+      },
+      {
+        "query": "How does a self-supervised video model learn to plan robot actions using latent predictions?",
+        "target": "2506.09985",
+        "rank": 1,
+        "first": "2506.09985",
+        "first_page": 22
+      }
+    ]
+  },
+  "hybrid_base": {
+    "top1": 8,
+    "top3": 9,
+    "mrr": 0.7334325396825396,
+    "n": 12,
+    "queries": [
+      {
+        "query": "只用一个网络直接回归边界框，实现实时目标检测",
+        "target": "1506.02640",
+        "rank": 1,
+        "first": "1506.02640",
+        "first_page": 7
+      },
+      {
+        "query": "How can a point or a box prompt produce a segmentation mask for an unfamiliar object?",
+        "target": "2304.02643",
+        "rank": 1,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "怎样依靠上下文中给出的几个示例完成新语言任务而不更新参数？",
+        "target": "2005.14165",
+        "rank": 7,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Which open-domain QA retriever learns two encoders for questions and passages instead of BM25?",
+        "target": "2004.04906",
+        "rank": 1,
+        "first": "2004.04906",
+        "first_page": 1
+      },
+      {
+        "query": "交错输入图片和文字的少样本视觉语言模型如何使用门控交叉注意力？",
+        "target": "2204.14198",
+        "rank": 8,
+        "first": "2606.19348",
+        "first_page": 57
+      },
+      {
+        "query": "Can we bootstrap vision-language training data by generating and filtering synthetic captions?",
+        "target": "2201.12086",
+        "rank": 1,
+        "first": "2201.12086",
+        "first_page": 1
+      },
+      {
+        "query": "用重参数化技巧学习近似后验分布的变分推断方法",
+        "target": "1312.6114",
+        "rank": 5,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Learn the velocity field of a continuous normalizing flow without running a simulation during training",
+        "target": "2210.02747",
+        "rank": 1,
+        "first": "2210.02747",
+        "first_page": 1
+      },
+      {
+        "query": "如何通过反复拉直概率分布之间的运输轨迹加速生成？",
+        "target": "2209.03003",
+        "rank": 3,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Can a controller learn to play inside a recurrent model of its environment using imagined rollouts?",
+        "target": "1803.10122",
+        "rank": 1,
+        "first": "1803.10122",
+        "first_page": 7
+      },
+      {
+        "query": "开放的大规模视频生成模型如何同时支持文本生成视频和图像生成视频？",
+        "target": "2503.20314",
+        "rank": 1,
+        "first": "2503.20314",
+        "first_page": 1
+      },
+      {
+        "query": "How does a self-supervised video model learn to plan robot actions using latent predictions?",
+        "target": "2506.09985",
+        "rank": 1,
+        "first": "2506.09985",
+        "first_page": 1
+      }
+    ]
+  },
+  "hybrid": {
+    "top1": 9,
+    "top3": 10,
+    "mrr": 0.8063492063492063,
+    "n": 12,
+    "queries": [
+      {
+        "query": "只用一个网络直接回归边界框，实现实时目标检测",
+        "target": "1506.02640",
+        "rank": 1,
+        "first": "1506.02640",
+        "first_page": 1
+      },
+      {
+        "query": "How can a point or a box prompt produce a segmentation mask for an unfamiliar object?",
+        "target": "2304.02643",
+        "rank": 1,
+        "first": "2304.02643",
+        "first_page": 17
+      },
+      {
+        "query": "怎样依靠上下文中给出的几个示例完成新语言任务而不更新参数？",
+        "target": "2005.14165",
+        "rank": 7,
+        "first": "2501.12948",
+        "first_page": 75
+      },
+      {
+        "query": "Which open-domain QA retriever learns two encoders for questions and passages instead of BM25?",
+        "target": "2004.04906",
+        "rank": 1,
+        "first": "2004.04906",
+        "first_page": 1
+      },
+      {
+        "query": "交错输入图片和文字的少样本视觉语言模型如何使用门控交叉注意力？",
+        "target": "2204.14198",
+        "rank": 1,
+        "first": "2204.14198",
+        "first_page": 5
+      },
+      {
+        "query": "Can we bootstrap vision-language training data by generating and filtering synthetic captions?",
+        "target": "2201.12086",
+        "rank": 1,
+        "first": "2201.12086",
+        "first_page": 1
+      },
+      {
+        "query": "用重参数化技巧学习近似后验分布的变分推断方法",
+        "target": "1312.6114",
+        "rank": 5,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Learn the velocity field of a continuous normalizing flow without running a simulation during training",
+        "target": "2210.02747",
+        "rank": 1,
+        "first": "2210.02747",
+        "first_page": 1
+      },
+      {
+        "query": "如何通过反复拉直概率分布之间的运输轨迹加速生成？",
+        "target": "2209.03003",
+        "rank": 3,
+        "first": "2501.12948",
+        "first_page": 78
+      },
+      {
+        "query": "Can a controller learn to play inside a recurrent model of its environment using imagined rollouts?",
+        "target": "1803.10122",
+        "rank": 1,
+        "first": "1803.10122",
+        "first_page": 7
+      },
+      {
+        "query": "开放的大规模视频生成模型如何同时支持文本生成视频和图像生成视频？",
+        "target": "2503.20314",
+        "rank": 1,
+        "first": "2503.20314",
+        "first_page": 1
+      },
+      {
+        "query": "How does a self-supervised video model learn to plan robot actions using latent predictions?",
+        "target": "2506.09985",
+        "rank": 1,
+        "first": "2506.09985",
+        "first_page": 1
+      }
+    ]
+  }
+}
