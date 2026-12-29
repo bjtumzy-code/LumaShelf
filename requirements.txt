@@ -1,0 +1,7 @@
+numpy>=1.26,<3
+torch>=2.6,<2.11
+transformers==4.57.3
+sentencepiece>=0.2,<0.3
+pillow>=11.3,<13
+pymupdf>=1.26.5,<1.28
+protobuf>=5,<7
